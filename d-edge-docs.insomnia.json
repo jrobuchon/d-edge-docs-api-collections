@@ -1,0 +1,487 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-05T00:00:00.000Z",
+  "__export_source": "d-edge-mintlify-collection-export",
+  "resources": [
+    {
+      "_id": "wrk_d-edge-docs",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "D-EDGE Docs",
+      "description": "Insomnia collection generated from the D-EDGE public documentation portal at https://docs.d-edge.com.\n\nEvery request mirrors a page actually published in the portal: each reference request is sourced from an MDX page declaring `openapi:` in its frontmatter, and each use case request is sourced from a `*/resources/use-cases/*.mdx` page. Endpoints not exposed by the portal (e.g. reserved for internal use) are NOT in this collection.\n\n**Before testing**: open the 'Base Environment' (top-left) and replace the placeholder values:\n\n- `auth.consumerKey`, `auth.consumerSecret`, `auth.token`, `auth.tokenSecret` — your OAuth 1.0 credentials, delivered by D-EDGE during partnership setup\n- `hotel.id` and `hotel.groupId` — your real hotel and group identifiers; the placeholders 12345 / 67890 silently return empty results on requests using the `exceptions/default` filter pattern\n\nDates inside the request bodies are computed as today + 180 days at generation time. Regenerate the collection periodically to refresh them.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_d-edge-docs",
+      "name": "Base Environment",
+      "data": {
+        "baseUrl": "api.d-edge.com",
+        "auth": {
+          "consumerKey": "",
+          "consumerSecret": "",
+          "token": "",
+          "tokenSecret": ""
+        },
+        "hotel": {
+          "id": 12345,
+          "groupId": 67890
+        },
+        "defaults": {
+          "currency": "EUR"
+        }
+      },
+      "dataPropertyOrder": {
+        "&": ["baseUrl", "auth", "hotel", "defaults"],
+        "&~|auth": ["consumerKey", "consumerSecret", "token", "tokenSecret"],
+        "&~|hotel": ["id", "groupId"],
+        "&~|defaults": ["currency"]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1700000000000
+    },
+    {
+      "_id": "fld_best-price-api",
+      "_type": "request_group",
+      "parentId": "wrk_d-edge-docs",
+      "name": "Best Price API",
+      "description": "",
+      "metaSortKey": -300
+    },
+    {
+      "_id": "req_best-price.calendar.reference",
+      "_type": "request",
+      "parentId": "fld_best-price-api",
+      "name": "Calendar",
+      "description": "Best price per arrival date, for one hotel.\n\nNote: `guests` is an **array** for this endpoint.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Calendar",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{ _.hotel.id }}, \"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -500
+    },
+    {
+      "_id": "req_best-price.rates.reference",
+      "_type": "request",
+      "parentId": "fld_best-price-api",
+      "name": "Rates",
+      "description": "Best price per rate plan, for one hotel, over a date range.\n\nNote: `guests` is a **single object** for this endpoint.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Rates",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{ _.hotel.id }}, \"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -400
+    },
+    {
+      "_id": "req_best-price.rooms.reference",
+      "_type": "request",
+      "parentId": "fld_best-price-api",
+      "name": "Rooms",
+      "description": "Best price per room type, for one hotel, over a date range.\n\nNote: `guests` is a **single object** for this endpoint.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Rooms",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{ _.hotel.id }}, \"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -300
+    },
+    {
+      "_id": "req_best-price.hotels-arrivals.reference",
+      "_type": "request",
+      "parentId": "fld_best-price-api",
+      "name": "Hotels (Arrivals)",
+      "description": "Best price per arrival date, across multiple hotels.\n\nNote: `guests` is a **single object** for this endpoint.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Hotels/Arrivals",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -200
+    },
+    {
+      "_id": "req_best-price.hotels-stays.reference",
+      "_type": "request",
+      "parentId": "fld_best-price-api",
+      "name": "Hotels (Stays)",
+      "description": "Best price for a specific stay, across multiple hotels.\n\nNote: `guests` is an **array** for this endpoint, and the date semantics differ (`arrivalDate` + `nightCount`, not `beginDate`/`endDate`).",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Hotels/Stays",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"arrivalDate\": \"2026-11-01\",\n  \"nightCount\": 3,\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlan\": {\"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_best-price-api_use-cases",
+      "_type": "request_group",
+      "parentId": "fld_best-price-api",
+      "name": "Use cases",
+      "description": "Bodies taken from the published use cases at https://docs.d-edge.com/best-price-api/resources/use-cases.",
+      "metaSortKey": 100
+    },
+    {
+      "_id": "req_best-price.calendar.use-case.dynamic-price-calendar",
+      "_type": "request",
+      "parentId": "fld_best-price-api_use-cases",
+      "name": "Dynamic price calendar",
+      "description": "Show the best rate for each arrival date in a range.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Calendar",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{ _.hotel.id }}, \"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -400
+    },
+    {
+      "_id": "req_best-price.rooms.use-case.best-rate-per-room-type",
+      "_type": "request",
+      "parentId": "fld_best-price-api_use-cases",
+      "name": "Best rate per room type",
+      "description": "Show the cheapest offer for each room on a listing page.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Rooms",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{ _.hotel.id }}, \"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -300
+    },
+    {
+      "_id": "req_best-price.hotels-arrivals.use-case.hotels-destination-explorer",
+      "_type": "request",
+      "parentId": "fld_best-price-api_use-cases",
+      "name": "Hotels destination explorer",
+      "description": "Show a 'from' price for every hotel in a chain or destination.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Hotels/Arrivals",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -200
+    },
+    {
+      "_id": "req_best-price.rates.use-case.member-rate-showcase",
+      "_type": "request",
+      "parentId": "fld_best-price-api_use-cases",
+      "name": "Member rate showcase",
+      "description": "Show the value of being a loyalty member with a side-by-side rate comparison.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/BestPrice/Rates",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{ _.hotel.id }}, \"groupId\": {{ _.hotel.groupId }}},\n    \"currency\": \"{{ _.defaults.currency }}\",\n    \"loyaltyProgram\": {\"membershipLevel\": 1}\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_quotation-api",
+      "_type": "request_group",
+      "parentId": "wrk_d-edge-docs",
+      "name": "Quotation API",
+      "description": "**Note**: this API uses the `exceptions/default` entity-filter pattern. With the placeholder `hotel.id` of 12345, the filter restricts to a non-existent hotel and the endpoint returns 200 OK with an empty result. Replace `hotel.id` and `hotel.groupId` in the Base Environment with your real values before testing.",
+      "metaSortKey": -200
+    },
+    {
+      "_id": "req_quotation.stay-planning.reference",
+      "_type": "request",
+      "parentId": "fld_quotation-api",
+      "name": "Stay quotation",
+      "description": "Quote every room and rate combination for a known stay.\n\nNote: `guests` is an **array** for this endpoint.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/Quotation/GetStayPlanning",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"arrivalDate\": \"2026-11-01\",\n  \"nightCount\": 3,\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"groupId\": {{ _.hotel.groupId }},\n      \"hotels\": {\"exceptions\": [{{ _.hotel.id }}], \"default\": \"Excluded\"}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{ _.defaults.currency }}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"IncludedArticles\",\n        \"CancellationCondition\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -200
+    },
+    {
+      "_id": "fld_quotation-api_use-cases",
+      "_type": "request_group",
+      "parentId": "fld_quotation-api",
+      "name": "Use cases",
+      "description": "Bodies taken from the published use cases at https://docs.d-edge.com/quotation-api/resources/use-cases.",
+      "metaSortKey": 100
+    },
+    {
+      "_id": "req_quotation.stay-planning.use-case.bookable-offers-showcase",
+      "_type": "request",
+      "parentId": "fld_quotation-api_use-cases",
+      "name": "Bookable offers showcase",
+      "description": "Show every available room and rate for a chosen stay.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/Quotation/GetStayPlanning",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"arrivalDate\": \"2026-11-01\",\n  \"nightCount\": 3,\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"groupId\": {{ _.hotel.groupId }},\n      \"hotels\": {\"exceptions\": [{{ _.hotel.id }}], \"default\": \"Excluded\"}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{ _.defaults.currency }}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"IncludedArticles\",\n        \"CancellationCondition\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -200
+    },
+    {
+      "_id": "fld_daily-rates-api",
+      "_type": "request_group",
+      "parentId": "wrk_d-edge-docs",
+      "name": "Daily Rates API",
+      "description": "**Note**: this API uses the `exceptions/default` entity-filter pattern. With the placeholder `hotel.id` of 12345, the filter restricts to a non-existent hotel and the endpoint returns 200 OK with an empty result. Replace `hotel.id` and `hotel.groupId` in the Base Environment with your real values before testing.",
+      "metaSortKey": -100
+    },
+    {
+      "_id": "req_daily-rates.per-day.reference",
+      "_type": "request",
+      "parentId": "fld_daily-rates-api",
+      "name": "Per day",
+      "description": "Daily availabilities, prices, and restrictions for one hotel.\n\nNote: `guests` is an **array** for this endpoint.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/DailyRates/PerDay",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"hotels\": {\"exceptions\": [{{ _.hotel.id }}], \"default\": \"Excluded\"},\n      \"groupId\": {{ _.hotel.groupId }}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{ _.defaults.currency }}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_daily-rates-api_use-cases",
+      "_type": "request_group",
+      "parentId": "fld_daily-rates-api",
+      "name": "Use cases",
+      "description": "Bodies taken from the published use cases at https://docs.d-edge.com/daily-rates-api/resources/use-cases.",
+      "metaSortKey": 100
+    },
+    {
+      "_id": "req_daily-rates.per-day.use-case.nightly-rate-refresh",
+      "_type": "request",
+      "parentId": "fld_daily-rates-api_use-cases",
+      "name": "Nightly rate refresh",
+      "description": "Refresh an internal rates database from D-EDGE on a nightly schedule.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/DailyRates/PerDay",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2027-01-31\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"hotels\": {\"exceptions\": [{{ _.hotel.id }}], \"default\": \"Excluded\"},\n      \"groupId\": {{ _.hotel.groupId }}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{ _.defaults.currency }}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"MinimumStayOnArrival\",\n        \"MaximumStayOnArrival\",\n        \"ClosedOnArrival\",\n        \"ClosedOnDeparture\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -200
+    },
+    {
+      "_id": "req_daily-rates.per-day.use-case.revenue-manager-dashboard",
+      "_type": "request",
+      "parentId": "fld_daily-rates-api_use-cases",
+      "name": "Revenue manager dashboard",
+      "description": "Surface availability, prices, restrictions, and key metrics in one back-office view.",
+      "method": "POST",
+      "url": "https://{{ _.baseUrl }}/Planning/2018A/DailyRates/PerDay",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Accept", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-31\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"hotels\": {\"exceptions\": [{{ _.hotel.id }}], \"default\": \"Excluded\"},\n      \"groupId\": {{ _.hotel.groupId }}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{ _.defaults.currency }}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"MinimumStayOnArrival\",\n        \"ClosedOnArrival\",\n        \"ClosedOnDeparture\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}"
+      },
+      "authentication": {
+        "type": "oauth1",
+        "signatureMethod": "HMAC-SHA1",
+        "consumerKey": "{{ _.auth.consumerKey }}",
+        "consumerSecret": "{{ _.auth.consumerSecret }}",
+        "tokenKey": "{{ _.auth.token }}",
+        "tokenSecret": "{{ _.auth.tokenSecret }}",
+        "version": "1.0",
+        "includeBodyHash": false
+      },
+      "metaSortKey": -100
+    }
+  ]
+}

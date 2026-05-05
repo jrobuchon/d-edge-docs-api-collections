@@ -1,0 +1,573 @@
+{
+  "info": {
+    "name": "D-EDGE Docs",
+    "_postman_id": "c0d6e0c5-d0c5-4c01-90c5-d0c5d0c5d0c5",
+    "description": "Postman collection generated from the D-EDGE public documentation portal at https://docs.d-edge.com.\n\nEvery request mirrors a page actually published in the portal: each reference request is sourced from an MDX page declaring `openapi:` in its frontmatter, and each use case request is sourced from a `*/resources/use-cases/*.mdx` page. Endpoints not exposed by the portal (e.g. reserved for internal use) are NOT in this collection.\n\n**Before testing**: open the 'Variables' tab on the collection and replace the placeholder values:\n\n- `auth.consumerKey`, `auth.consumerSecret`, `auth.token`, `auth.tokenSecret` — your OAuth 1.0 credentials, delivered by D-EDGE during partnership setup\n- `hotel.id` and `hotel.groupId` — your real hotel and group identifiers; the placeholders 12345 / 67890 silently return empty results on requests using the `exceptions/default` filter pattern\n\nDates inside the request bodies are computed as today + 180 days at generation time. Regenerate the collection periodically to refresh them.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Best Price API",
+      "item": [
+        {
+          "name": "Calendar",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Calendar",
+              "protocol": "https",
+              "host": ["{{baseUrl}}"],
+              "path": ["Planning", "2018A", "BestPrice", "Calendar"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{hotel.id}}, \"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "auth": {
+              "type": "oauth1",
+              "oauth1": [
+                { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                { "key": "version", "value": "1.0", "type": "string" },
+                { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                { "key": "includeBodyHash", "value": false, "type": "boolean" }
+              ]
+            },
+            "description": "Best price per arrival date, for one hotel.\n\nNote: `guests` is an **array** for this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Rates",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Rates",
+              "protocol": "https",
+              "host": ["{{baseUrl}}"],
+              "path": ["Planning", "2018A", "BestPrice", "Rates"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{hotel.id}}, \"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "auth": {
+              "type": "oauth1",
+              "oauth1": [
+                { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                { "key": "version", "value": "1.0", "type": "string" },
+                { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                { "key": "includeBodyHash", "value": false, "type": "boolean" }
+              ]
+            },
+            "description": "Best price per rate plan, for one hotel, over a date range.\n\nNote: `guests` is a **single object** for this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Rooms",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Rooms",
+              "protocol": "https",
+              "host": ["{{baseUrl}}"],
+              "path": ["Planning", "2018A", "BestPrice", "Rooms"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{hotel.id}}, \"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "auth": {
+              "type": "oauth1",
+              "oauth1": [
+                { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                { "key": "version", "value": "1.0", "type": "string" },
+                { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                { "key": "includeBodyHash", "value": false, "type": "boolean" }
+              ]
+            },
+            "description": "Best price per room type, for one hotel, over a date range.\n\nNote: `guests` is a **single object** for this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Hotels (Arrivals)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Hotels/Arrivals",
+              "protocol": "https",
+              "host": ["{{baseUrl}}"],
+              "path": ["Planning", "2018A", "BestPrice", "Hotels", "Arrivals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "auth": {
+              "type": "oauth1",
+              "oauth1": [
+                { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                { "key": "version", "value": "1.0", "type": "string" },
+                { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                { "key": "includeBodyHash", "value": false, "type": "boolean" }
+              ]
+            },
+            "description": "Best price per arrival date, across multiple hotels.\n\nNote: `guests` is a **single object** for this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Hotels (Stays)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Hotels/Stays",
+              "protocol": "https",
+              "host": ["{{baseUrl}}"],
+              "path": ["Planning", "2018A", "BestPrice", "Hotels", "Stays"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"arrivalDate\": \"2026-11-01\",\n  \"nightCount\": 3,\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlan\": {\"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "auth": {
+              "type": "oauth1",
+              "oauth1": [
+                { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                { "key": "version", "value": "1.0", "type": "string" },
+                { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                { "key": "includeBodyHash", "value": false, "type": "boolean" }
+              ]
+            },
+            "description": "Best price for a specific stay, across multiple hotels.\n\nNote: `guests` is an **array** for this endpoint, and the date semantics differ (`arrivalDate` + `nightCount`, not `beginDate`/`endDate`)."
+          },
+          "response": []
+        },
+        {
+          "name": "Use cases",
+          "description": "Bodies taken from the published use cases at https://docs.d-edge.com/best-price-api/resources/use-cases.",
+          "item": [
+            {
+              "name": "Dynamic price calendar",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                  "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Calendar",
+                  "protocol": "https",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["Planning", "2018A", "BestPrice", "Calendar"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{hotel.id}}, \"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "auth": {
+                  "type": "oauth1",
+                  "oauth1": [
+                    { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                    { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                    { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                    { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                    { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                    { "key": "version", "value": "1.0", "type": "string" },
+                    { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                    { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                    { "key": "includeBodyHash", "value": false, "type": "boolean" }
+                  ]
+                },
+                "description": "Show the best rate for each arrival date in a range."
+              },
+              "response": []
+            },
+            {
+              "name": "Best rate per room type",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                  "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Rooms",
+                  "protocol": "https",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["Planning", "2018A", "BestPrice", "Rooms"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{hotel.id}}, \"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "auth": {
+                  "type": "oauth1",
+                  "oauth1": [
+                    { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                    { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                    { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                    { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                    { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                    { "key": "version", "value": "1.0", "type": "string" },
+                    { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                    { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                    { "key": "includeBodyHash", "value": false, "type": "boolean" }
+                  ]
+                },
+                "description": "Show the cheapest offer for each room on a listing page."
+              },
+              "response": []
+            },
+            {
+              "name": "Hotels destination explorer",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                  "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Hotels/Arrivals",
+                  "protocol": "https",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["Planning", "2018A", "BestPrice", "Hotels", "Arrivals"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\"\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "auth": {
+                  "type": "oauth1",
+                  "oauth1": [
+                    { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                    { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                    { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                    { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                    { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                    { "key": "version", "value": "1.0", "type": "string" },
+                    { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                    { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                    { "key": "includeBodyHash", "value": false, "type": "boolean" }
+                  ]
+                },
+                "description": "Show a 'from' price for every hotel in a chain or destination."
+              },
+              "response": []
+            },
+            {
+              "name": "Member rate showcase",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                  "raw": "https://{{baseUrl}}/Planning/2018A/BestPrice/Rates",
+                  "protocol": "https",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["Planning", "2018A", "BestPrice", "Rates"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-30\",\n  \"guests\": {\"adults\": 2},\n  \"filter\": {\n    \"ratePlan\": {\"hotelId\": {{hotel.id}}, \"groupId\": {{hotel.groupId}}},\n    \"currency\": \"{{defaults.currency}}\",\n    \"loyaltyProgram\": {\"membershipLevel\": 1}\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "auth": {
+                  "type": "oauth1",
+                  "oauth1": [
+                    { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                    { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                    { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                    { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                    { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                    { "key": "version", "value": "1.0", "type": "string" },
+                    { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                    { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                    { "key": "includeBodyHash", "value": false, "type": "boolean" }
+                  ]
+                },
+                "description": "Show the value of being a loyalty member with a side-by-side rate comparison."
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Quotation API",
+      "description": "**Note**: this API uses the `exceptions/default` entity-filter pattern. With the placeholder `hotel.id` of 12345, the filter restricts to a non-existent hotel and the endpoint returns 200 OK with an empty result. Replace `hotel.id` and `hotel.groupId` in the collection variables with your real values before testing.",
+      "item": [
+        {
+          "name": "Stay quotation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "https://{{baseUrl}}/Planning/2018A/Quotation/GetStayPlanning",
+              "protocol": "https",
+              "host": ["{{baseUrl}}"],
+              "path": ["Planning", "2018A", "Quotation", "GetStayPlanning"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"arrivalDate\": \"2026-11-01\",\n  \"nightCount\": 3,\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"groupId\": {{hotel.groupId}},\n      \"hotels\": {\"exceptions\": [{{hotel.id}}], \"default\": \"Excluded\"}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{defaults.currency}}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"IncludedArticles\",\n        \"CancellationCondition\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "auth": {
+              "type": "oauth1",
+              "oauth1": [
+                { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                { "key": "version", "value": "1.0", "type": "string" },
+                { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                { "key": "includeBodyHash", "value": false, "type": "boolean" }
+              ]
+            },
+            "description": "Quote every room and rate combination for a known stay.\n\nNote: `guests` is an **array** for this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Use cases",
+          "description": "Bodies taken from the published use cases at https://docs.d-edge.com/quotation-api/resources/use-cases.",
+          "item": [
+            {
+              "name": "Bookable offers showcase",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                  "raw": "https://{{baseUrl}}/Planning/2018A/Quotation/GetStayPlanning",
+                  "protocol": "https",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["Planning", "2018A", "Quotation", "GetStayPlanning"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"arrivalDate\": \"2026-11-01\",\n  \"nightCount\": 3,\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"groupId\": {{hotel.groupId}},\n      \"hotels\": {\"exceptions\": [{{hotel.id}}], \"default\": \"Excluded\"}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{defaults.currency}}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"IncludedArticles\",\n        \"CancellationCondition\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "auth": {
+                  "type": "oauth1",
+                  "oauth1": [
+                    { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                    { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                    { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                    { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                    { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                    { "key": "version", "value": "1.0", "type": "string" },
+                    { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                    { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                    { "key": "includeBodyHash", "value": false, "type": "boolean" }
+                  ]
+                },
+                "description": "Show every available room and rate for a chosen stay."
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Daily Rates API",
+      "description": "**Note**: this API uses the `exceptions/default` entity-filter pattern. With the placeholder `hotel.id` of 12345, the filter restricts to a non-existent hotel and the endpoint returns 200 OK with an empty result. Replace `hotel.id` and `hotel.groupId` in the collection variables with your real values before testing.",
+      "item": [
+        {
+          "name": "Per day",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "https://{{baseUrl}}/Planning/2018A/DailyRates/PerDay",
+              "protocol": "https",
+              "host": ["{{baseUrl}}"],
+              "path": ["Planning", "2018A", "DailyRates", "PerDay"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-01\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"hotels\": {\"exceptions\": [{{hotel.id}}], \"default\": \"Excluded\"},\n      \"groupId\": {{hotel.groupId}}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{defaults.currency}}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "auth": {
+              "type": "oauth1",
+              "oauth1": [
+                { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                { "key": "version", "value": "1.0", "type": "string" },
+                { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                { "key": "includeBodyHash", "value": false, "type": "boolean" }
+              ]
+            },
+            "description": "Daily availabilities, prices, and restrictions for one hotel.\n\nNote: `guests` is an **array** for this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Use cases",
+          "description": "Bodies taken from the published use cases at https://docs.d-edge.com/daily-rates-api/resources/use-cases.",
+          "item": [
+            {
+              "name": "Nightly rate refresh",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                  "raw": "https://{{baseUrl}}/Planning/2018A/DailyRates/PerDay",
+                  "protocol": "https",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["Planning", "2018A", "DailyRates", "PerDay"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2027-01-31\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"hotels\": {\"exceptions\": [{{hotel.id}}], \"default\": \"Excluded\"},\n      \"groupId\": {{hotel.groupId}}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{defaults.currency}}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"MinimumStayOnArrival\",\n        \"MaximumStayOnArrival\",\n        \"ClosedOnArrival\",\n        \"ClosedOnDeparture\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "auth": {
+                  "type": "oauth1",
+                  "oauth1": [
+                    { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                    { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                    { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                    { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                    { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                    { "key": "version", "value": "1.0", "type": "string" },
+                    { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                    { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                    { "key": "includeBodyHash", "value": false, "type": "boolean" }
+                  ]
+                },
+                "description": "Refresh an internal rates database from D-EDGE on a nightly schedule."
+              },
+              "response": []
+            },
+            {
+              "name": "Revenue manager dashboard",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                  "raw": "https://{{baseUrl}}/Planning/2018A/DailyRates/PerDay",
+                  "protocol": "https",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["Planning", "2018A", "DailyRates", "PerDay"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"beginDate\": \"2026-11-01\",\n  \"endDate\": \"2026-12-31\",\n  \"guests\": [{\"adults\": 2}],\n  \"filter\": {\n    \"ratePlans\": [{\n      \"hotels\": {\"exceptions\": [{{hotel.id}}], \"default\": \"Excluded\"},\n      \"groupId\": {{hotel.groupId}}\n    }],\n    \"currencies\": {\"exceptions\": [\"{{defaults.currency}}\"], \"default\": \"Excluded\"}\n  },\n  \"layout\": {\n    \"levels\": [{\n      \"name\": \"ArticleRate\",\n      \"properties\": [\n        \"Status\",\n        \"Availability\",\n        \"TotalPrice\",\n        \"MinimumStayOnArrival\",\n        \"ClosedOnArrival\",\n        \"ClosedOnDeparture\",\n        \"Occupancies\"\n      ]\n    }]\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "auth": {
+                  "type": "oauth1",
+                  "oauth1": [
+                    { "key": "consumerKey", "value": "{{auth.consumerKey}}", "type": "string" },
+                    { "key": "consumerSecret", "value": "{{auth.consumerSecret}}", "type": "string" },
+                    { "key": "token", "value": "{{auth.token}}", "type": "string" },
+                    { "key": "tokenSecret", "value": "{{auth.tokenSecret}}", "type": "string" },
+                    { "key": "signatureMethod", "value": "HMAC-SHA1", "type": "string" },
+                    { "key": "version", "value": "1.0", "type": "string" },
+                    { "key": "addParamsToHeader", "value": true, "type": "boolean" },
+                    { "key": "addEmptyParamsToSign", "value": false, "type": "boolean" },
+                    { "key": "includeBodyHash", "value": false, "type": "boolean" }
+                  ]
+                },
+                "description": "Surface availability, prices, restrictions, and key metrics in one back-office view."
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "api.d-edge.com", "type": "string", "description": "API host (no protocol)" },
+    { "key": "auth.consumerKey", "value": "", "type": "string", "description": "OAuth 1.0 consumer key" },
+    { "key": "auth.consumerSecret", "value": "", "type": "string", "description": "OAuth 1.0 consumer secret" },
+    { "key": "auth.token", "value": "", "type": "string", "description": "OAuth 1.0 token, per-hotel" },
+    { "key": "auth.tokenSecret", "value": "", "type": "string", "description": "OAuth 1.0 token secret, per-hotel" },
+    { "key": "hotel.id", "value": "12345", "type": "string", "description": "Sample hotel identifier. Replace with your real ID — APIs using the `exceptions/default` filter pattern silently return empty results otherwise." },
+    { "key": "hotel.groupId", "value": "67890", "type": "string", "description": "Sample group identifier. Same warning as hotel.id." },
+    { "key": "defaults.currency", "value": "EUR", "type": "string", "description": "Currency code" }
+  ]
+}
